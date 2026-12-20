@@ -1,14 +1,9 @@
-# 730 Hari Countdown
+# 730 Hari Countdown — Editor Tampilan
 
-PWA statis dengan latar foto yang diberikan pengguna.
+Fitur: ganti foto latar melalui galeri, tema Dark/Glass/Warm, atur kegelapan dan posisi foto. Foto khusus disimpan secara lokal di IndexedDB browser perangkat yang dipakai.
 
-## Tanggal
-- Mulai: 19 Desember 2026
-- Hari ke-730: 17 Desember 2028
-- Zona waktu: Asia/Jakarta
+Tanggal: 19 Desember 2026 sampai 17 Desember 2028 (730 hari), zona waktu Asia/Jakarta.
 
-## Deploy ke GitHub Pages
-Upload semua file di folder ini ke root repository, lalu aktifkan Settings → Pages → Deploy from a branch → branch utama → /(root).
+Upload seluruh file ke root repository GitHub Pages. Untuk menerapkan versi baru, ganti file dengan nama yang sama dan tambahkan `background.jpg` bila belum ada.
 
-## Catatan notifikasi
-Versi ini meminta izin Web Notifications, tetapi halaman statis tidak dapat menjamin notifikasi berulang pada pukul tertentu saat browser ditutup. Untuk push notification yang andal diperlukan backend/push service.
+Catatan: notifikasi berulang ketika browser ditutup memerlukan push service/backend; halaman statis tidak menjaminnya.

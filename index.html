@@ -1,108 +1,144 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="Pengingat perjalanan 730 hari.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>730 Hari — Perjalanan Waktu</title>
-  <style>
-    :root{color-scheme:dark;--ink:#f8f7f5;--muted:#d4d1d0;--line:rgba(255,255,255,.18);--glass:rgba(15,17,24,.56);--accent:#e8d7c4}
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-    body{min-height:100svh;background:#10131b url("./background.jpg") center 38%/cover fixed no-repeat;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.22),rgba(8,10,16,.55) 42%,rgba(8,10,16,.88));z-index:-1}
-    .wrap{width:min(100% - 30px,520px);margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
-    .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#eee3d8;font-weight:700}
-    .status{font-size:11px;color:#eee3d8;border:1px solid var(--line);padding:7px 11px;border-radius:99px;background:rgba(10,12,18,.28);backdrop-filter:blur(12px)}
-    h1{font-size:clamp(34px,10vw,48px);line-height:1.02;letter-spacing:-.055em;margin:0 0 9px;font-weight:750}
-    .sub{color:#e5e0dc;font-size:14px;margin:0 0 25px}
-    .panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:25px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
-    .day-label{text-align:center;color:#e9ded3;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-    .day{font-size:clamp(66px,19vw,92px);font-weight:800;letter-spacing:-.075em;line-height:1.05;text-align:center;margin:8px 0 3px;font-variant-numeric:tabular-nums}
-    .of{text-align:center;color:#ddd6d0;font-size:13px}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:23px}
-    .stat{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);border-radius:17px;padding:14px}
-    .num{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}
-    .caption{font-size:11px;color:#d6d0ca;margin-top:2px}
-    .progress-head{display:flex;justify-content:space-between;color:#e1d9d2;font-size:11px;margin:22px 0 9px}
-    .track{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
-    .fill{height:100%;width:0;background:linear-gradient(90deg,#c8ad92,#f5e6d5);border-radius:99px;transition:width .5s}
-    .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
-    .datebox{font-size:12px;color:#e5ded8}
-    .datebox:last-child{text-align:right}
-    .datebox strong{display:block;color:#fff;font-size:13px;margin-top:4px}
-    .quote{font-size:13px;line-height:1.6;color:#eee6df;margin:20px 2px 0;text-align:center}
-    .actions{display:flex;gap:9px;margin-top:16px}
-    button{border:1px solid var(--line);border-radius:13px;background:rgba(12,14,20,.5);color:#fff;padding:12px 13px;font:600 12px inherit;flex:1}
-    button.primary{background:#eee2d5;color:#24201d;border-color:#eee2d5}
-    .note{font-size:11px;color:#d1c9c2;line-height:1.5;text-align:center;margin:14px 5px 0}
-    footer{text-align:center;color:rgba(255,255,255,.7);font-size:10px;letter-spacing:.08em;margin-top:22px}
-    @media(min-width:600px){.wrap{padding-top:48px}.panel{padding:28px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Pengingat perjalanan 730 hari.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>730 Hari — Perjalanan Waktu</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f7f5;--muted:#d4d1d0;--line:rgba(255,255,255,.18);--glass:rgba(15,17,24,.56);--accent:#e8d7c4;--shade:.48;--pos:38%}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{min-height:100svh;background:#10131b url("./background.jpg") center var(--pos)/cover fixed no-repeat;overflow-x:hidden;transition:background-image .2s}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,10,16,calc(var(--shade)*.45)),rgba(8,10,16,var(--shade)) 48%,rgba(8,10,16,.88));z-index:-1;pointer-events:none}
+body.light{color:#fff;--glass:rgba(25,28,34,.36);--line:rgba(255,255,255,.32)}
+body.warm{--glass:rgba(36,26,22,.58);--line:rgba(255,231,211,.25);--accent:#f2d6b8}
+.wrap{width:min(100% - 30px,520px);margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#eee3d8;font-weight:700}
+.status{font-size:11px;color:#eee3d8;border:1px solid var(--line);padding:7px 11px;border-radius:99px;background:rgba(10,12,18,.28);backdrop-filter:blur(12px)}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.02;letter-spacing:-.055em;margin:0 0 9px;font-weight:750}
+.sub{color:#e5e0dc;font-size:14px;margin:0 0 25px}
+.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:25px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.day-label{text-align:center;color:#e9ded3;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.day{font-size:clamp(66px,19vw,92px);font-weight:800;letter-spacing:-.075em;line-height:1.05;text-align:center;margin:8px 0 3px;font-variant-numeric:tabular-nums}
+.of{text-align:center;color:#ddd6d0;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:23px}
+.stat{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);border-radius:17px;padding:14px}
+.num{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}
+.caption{font-size:11px;color:#d6d0ca;margin-top:2px}
+.progress-head{display:flex;justify-content:space-between;color:#e1d9d2;font-size:11px;margin:22px 0 9px}
+.track{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#c8ad92,#f5e6d5);border-radius:99px;transition:width .5s}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.datebox{font-size:12px;color:#e5ded8}.datebox:last-child{text-align:right}
+.datebox strong{display:block;color:#fff;font-size:13px;margin-top:4px}
+.quote{font-size:13px;line-height:1.6;color:#eee6df;margin:20px 2px 0;text-align:center}
+.actions{display:flex;gap:9px;margin-top:16px}
+button{border:1px solid var(--line);border-radius:13px;background:rgba(12,14,20,.5);color:#fff;padding:12px 13px;font:600 12px inherit;flex:1;cursor:pointer}
+button.primary{background:#eee2d5;color:#24201d;border-color:#eee2d5}
+.note{font-size:11px;color:#d1c9c2;line-height:1.5;text-align:center;margin:14px 5px 0}
+footer{text-align:center;color:rgba(255,255,255,.7);font-size:10px;letter-spacing:.08em;margin-top:22px}
+.editor{margin-top:14px;display:none}.editor.open{display:block}
+.editor h2{font-size:17px;margin:0 0 15px}
+.field{margin:14px 0}.field label{display:block;font-size:12px;color:#eee4dc;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice{padding:11px 5px;font-size:11px;background:rgba(255,255,255,.08)}
+.choice.active{outline:2px solid var(--accent);background:rgba(255,255,255,.17)}
+input[type=file]{width:100%;font-size:12px;color:#eee}
+input[type=range]{width:100%;accent-color:#e8d7c4}
+.editor-actions{display:flex;gap:8px;margin-top:16px}
+.editor-actions button{font-size:11px}
+.small{font-size:10px;color:#d3cbc4;line-height:1.5;margin:8px 0 0}
+.hidden{display:none}
+@media(min-width:600px){.wrap{padding-top:48px}.panel{padding:28px}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="top"><div class="eyebrow">A personal journey</div><div class="status" id="status">730 DAYS</div></div>
-    <h1>Setiap hari<br>berarti.</h1>
-    <p class="sub">Satu perjalanan. 730 hari. Terus melangkah.</p>
-    <section class="panel" aria-live="polite">
-      <div class="day-label" id="dayLabel">Hari ke-</div>
-      <div class="day" id="day">—</div>
-      <div class="of">dari 730 hari perjalanan</div>
-      <div class="stats">
-        <div class="stat"><div class="num" id="elapsed">0</div><div class="caption">Hari berlalu</div></div>
-        <div class="stat"><div class="num" id="remaining">730</div><div class="caption">Hari tersisa</div></div>
-      </div>
-      <div class="progress-head"><span>PROGRES PERJALANAN</span><strong id="percent">0%</strong></div>
-      <div class="track"><div class="fill" id="fill"></div></div>
-      <div class="dates">
-        <div class="datebox">DIMULAI<strong>19 Desember 2026</strong></div>
-        <div class="datebox">BERAKHIR<strong>17 Desember 2028</strong></div>
-      </div>
-      <p class="quote" id="message">Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.</p>
-    </section>
-    <div class="actions">
-      <button class="primary" id="notify">Aktifkan pengingat</button>
-      <button id="refresh">Perbarui hitungan</button>
-    </div>
-    <p class="note" id="note">Zona waktu Asia/Jakarta · Pengingat browser hanya dapat berjalan saat browser mengizinkan notifikasi dan kondisi eksekusinya mendukung.</p>
-    <footer>19.12.2026 — 17.12.2028</footer>
-  </main>
+<main class="wrap">
+ <div class="top"><div class="eyebrow">A personal journey</div><div class="status" id="status">730 DAYS</div></div>
+ <h1>Setiap hari<br>berarti.</h1>
+ <p class="sub">Satu perjalanan. 730 hari. Terus melangkah.</p>
+ <section class="panel" aria-live="polite">
+  <div class="day-label" id="dayLabel">HARI KE-</div><div class="day" id="day">—</div>
+  <div class="of">dari 730 hari perjalanan</div>
+  <div class="stats">
+   <div class="stat"><div class="num" id="elapsed">0</div><div class="caption">Hari berlalu</div></div>
+   <div class="stat"><div class="num" id="remaining">730</div><div class="caption">Hari tersisa</div></div>
+  </div>
+  <div class="progress-head"><span>PROGRES PERJALANAN</span><strong id="percent">0%</strong></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="dates">
+   <div class="datebox">DIMULAI<strong>19 Desember 2026</strong></div>
+   <div class="datebox">BERAKHIR<strong>17 Desember 2028</strong></div>
+  </div>
+  <p class="quote" id="message">Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.</p>
+ </section>
+ <div class="actions">
+  <button class="primary" id="notify">Aktifkan pengingat</button>
+  <button id="refresh">Perbarui hitungan</button>
+ </div>
+ <div class="actions"><button id="openEditor">⚙ Sesuaikan tampilan</button></div>
+ <section class="panel editor" id="editor">
+  <h2>Pengaturan tampilan</h2>
+  <div class="field">
+   <label for="backgroundPicker">Ganti foto latar belakang</label>
+   <input id="backgroundPicker" type="file" accept="image/*">
+   <p class="small">Pilih gambar dari galeri HP. Foto tersimpan di browser perangkat ini.</p>
+  </div>
+  <div class="field">
+   <label>Tema panel</label>
+   <div class="choices">
+    <button class="choice active" data-theme="dark">Dark</button>
+    <button class="choice" data-theme="light">Glass</button>
+    <button class="choice" data-theme="warm">Warm</button>
+   </div>
+  </div>
+  <div class="field">
+   <label for="shade">Kegelapan latar: <strong id="shadeValue">48%</strong></label>
+   <input id="shade" type="range" min="15" max="85" value="48">
+  </div>
+  <div class="field">
+   <label for="position">Posisi foto: <strong id="positionValue">38%</strong></label>
+   <input id="position" type="range" min="0" max="100" value="38">
+  </div>
+  <div class="editor-actions">
+   <button class="primary" id="resetAppearance">Kembalikan tampilan awal</button>
+   <button id="closeEditor">Tutup</button>
+  </div>
+  <p class="small" id="saveState">Perubahan disimpan otomatis di browser ini.</p>
+ </section>
+ <p class="note" id="note">Zona waktu Asia/Jakarta · Notifikasi harian saat browser tertutup memerlukan layanan push notification.</p>
+ <footer>19.12.2026 — 17.12.2028</footer>
+</main>
 <script>
-const START = new Date("2026-12-19T00:00:00+07:00");
-const END = new Date("2028-12-17T23:59:59+07:00");
-const DAY = 86400000;
-const $ = id => document.getElementById(id);
-function todayJakarta(){
-  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
-  const get = t => parts.find(p=>p.type===t).value;
-  return new Date(`${get("year")}-${get("month")}-${get("day")}T00:00:00+07:00`);
-}
-function update(){
-  const today = todayJakarta();
-  let day, elapsed, remaining, msg, status;
-  if(today < START){const until=Math.ceil((START-today)/DAY);day=0;elapsed=0;remaining=730;msg=`Perjalanan dimulai dalam ${until} hari. Persiapkan langkah pertamamu.`;status="SEGERA DIMULAI";}
-  else if(today > END){day=730;elapsed=730;remaining=0;msg="Perjalanan 730 hari telah selesai. Lihat kembali sejauh apa kamu melangkah.";status="SELESAI";}
-  else{day=Math.floor((today-START)/DAY)+1;elapsed=day;remaining=730-day;msg=day===730?"Hari terakhir perjalanan.": "Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.";status="SEDANG BERJALAN";}
-  const pct=Math.min(100,Math.round(elapsed/730*100));
-  $("dayLabel").textContent=day===0?"MENUJU HARI PERTAMA":`HARI KE-${day}`;
-  $("day").textContent=day===0?"730":String(day).padStart(3,"0");
-  $("elapsed").textContent=elapsed;$("remaining").textContent=remaining;$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";$("message").textContent=msg;$("status").textContent=status;
-}
-$("refresh").addEventListener("click",update);
-$("notify").addEventListener("click",async()=>{
-  if(!("Notification" in window)){ $("note").textContent="Browser ini tidak mendukung Web Notifications."; return; }
-  const permission=await Notification.requestPermission();
-  if(permission==="granted"){
-    new Notification("730 Hari Countdown",{body:"Pengingat aktif saat halaman berjalan. Semangat menjalani harimu."});
-    $("note").textContent="Izin notifikasi diberikan. Catatan: halaman statis tidak dapat menjamin pengingat harian saat browser ditutup.";
-  } else $("note").textContent="Izin notifikasi belum diberikan. Aktifkan melalui pengaturan situs di browser.";
-});
+const START=new Date("2026-12-19T00:00:00+07:00"),END=new Date("2028-12-17T23:59:59+07:00"),DAY=86400000;
+const $=id=>document.getElementById(id);
+function todayJakarta(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return new Date(`${g("year")}-${g("month")}-${g("day")}T00:00:00+07:00`)}
+function update(){const today=todayJakarta();let day,elapsed,remaining,msg,status;
+ if(today<START){const until=Math.ceil((START-today)/DAY);day=0;elapsed=0;remaining=730;msg=`Perjalanan dimulai dalam ${until} hari. Persiapkan langkah pertamamu.`;status="SEGERA DIMULAI"}
+ else if(today>END){day=730;elapsed=730;remaining=0;msg="Perjalanan 730 hari telah selesai. Lihat kembali sejauh apa kamu melangkah.";status="SELESAI"}
+ else{day=Math.floor((today-START)/DAY)+1;elapsed=day;remaining=730-day;msg=day===730?"Hari terakhir perjalanan.":"Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.";status="SEDANG BERJALAN"}
+ const pct=Math.min(100,elapsed/730*100);$("dayLabel").textContent=day===0?"MENUJU HARI PERTAMA":`HARI KE-${day}`;$("day").textContent=day===0?"730":String(day).padStart(3,"0");$("elapsed").textContent=elapsed;$("remaining").textContent=remaining;$("percent").textContent=pct.toFixed(1)+"%";$("fill").style.width=pct+"%";$("message").textContent=msg;$("status").textContent=status}
+$("refresh").onclick=update;
+$("notify").onclick=async()=>{if(!("Notification"in window)){$("note").textContent="Browser ini tidak mendukung notifikasi.";return}const p=await Notification.requestPermission();if(p==="granted"){new Notification("730 Hari Countdown",{body:"Izin notifikasi sudah aktif. Pengingat saat browser tertutup tetap memerlukan push service."});$("note").textContent="Izin notifikasi diberikan. Pengingat terjadwal saat browser tertutup belum disediakan oleh hosting statis."}else $("note").textContent="Izin notifikasi belum diberikan. Periksa pengaturan situs di browser."};
+$("openEditor").onclick=()=>{$("editor").classList.toggle("open");$("openEditor").textContent=$("editor").classList.contains("open")?"⚙ Tutup pengaturan":"⚙ Sesuaikan tampilan"};
+$("closeEditor").onclick=()=>{$("editor").classList.remove("open");$("openEditor").textContent="⚙ Sesuaikan tampilan"};
+function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open("730HariSettings",1);r.onupgradeneeded=()=>r.result.createObjectStore("settings");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function dbSet(k,v){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction("settings","readwrite");tx.objectStore("settings").put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function dbGet(k){const db=await dbOpen();return new Promise((res,rej)=>{const r=db.transaction("settings").objectStore("settings").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function applyTheme(t){document.body.classList.remove("light","warm");if(t!=="dark")document.body.classList.add(t);document.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("active",b.dataset.theme===t));localStorage.setItem("730-theme",t)}
+document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>applyTheme(b.dataset.theme));
+$("shade").oninput=e=>{const v=+e.target.value;$("shadeValue").textContent=v+"%";document.documentElement.style.setProperty("--shade",v/100);localStorage.setItem("730-shade",v)};
+$("position").oninput=e=>{const v=+e.target.value;$("positionValue").textContent=v+"%";document.documentElement.style.setProperty("--pos",v+"%");document.body.style.backgroundPosition=`center ${v}%`;localStorage.setItem("730-pos",v)};
+$("backgroundPicker").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){$("saveState").textContent="Pilih file gambar yang valid.";return}try{const blob=await createImageBitmap(f);let w=blob.width,h=blob.height,max=1800;if(w>max){h=Math.round(h*max/w);w=max}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(blob,0,0,w,h);const optimized=await new Promise(r=>c.toBlob(r,"image/jpeg",.84));await dbSet("customBackground",optimized);setBackground(optimized);$("saveState").textContent="Foto latar berhasil disimpan di browser ini."}catch(err){$("saveState").textContent="Foto gagal disimpan. Coba gambar lain."}};
+function setBackground(blob){if(window.bgUrl)URL.revokeObjectURL(window.bgUrl);window.bgUrl=URL.createObjectURL(blob);document.body.style.backgroundImage=`url("${window.bgUrl}")`}
+$("resetAppearance").onclick=async()=>{localStorage.removeItem("730-theme");localStorage.removeItem("730-shade");localStorage.removeItem("730-pos");applyTheme("dark");$("shade").value=48;$("shadeValue").textContent="48%";$("position").value=38;$("positionValue").textContent="38%";document.documentElement.style.setProperty("--shade",.48);document.documentElement.style.setProperty("--pos","38%");document.body.style.backgroundPosition="center 38%";try{const db=await dbOpen();await new Promise((res,rej)=>{const tx=db.transaction("settings","readwrite");tx.objectStore("settings").delete("customBackground");tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});if(window.bgUrl)URL.revokeObjectURL(window.bgUrl);document.body.style.backgroundImage='url("./background.jpg")'}catch(e){}$("backgroundPicker").value="";$("saveState").textContent="Tampilan awal dipulihkan."};
+(async()=>{applyTheme(localStorage.getItem("730-theme")||"dark");const s=+(localStorage.getItem("730-shade")||48),p=+(localStorage.getItem("730-pos")||38);$("shade").value=s;$("shadeValue").textContent=s+"%";document.documentElement.style.setProperty("--shade",s/100);$("position").value=p;$("positionValue").textContent=p+"%";document.documentElement.style.setProperty("--pos",p+"%");document.body.style.backgroundPosition=`center ${p}%`;try{const b=await dbGet("customBackground");if(b)setBackground(b)}catch(e){}})();
 update();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
