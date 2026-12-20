@@ -1,17 +1,14 @@
-# 730 Hari Countdown (PWA)
+# 730 Hari Countdown
 
-## Isi
-- `index.html`: aplikasi countdown.
-- `manifest.webmanifest`: metadata instalasi PWA.
-- `sw.js`: service worker untuk cache/offline.
-- `icon.svg`: ikon aplikasi.
+PWA statis dengan latar foto yang diberikan pengguna.
 
-## Cara menjalankan
-1. Ekstrak ZIP.
-2. Upload seluruh isi folder ke hosting yang mendukung HTTPS (contoh: GitHub Pages, Netlify, atau hosting web).
-3. Buka URL HTTPS dari Chrome Android.
-4. Pilih menu browser > **Tambahkan ke layar utama** / **Install app**.
-5. Tekan **Aktifkan pengingat** dan izinkan notifikasi.
+## Tanggal
+- Mulai: 19 Desember 2026
+- Hari ke-730: 17 Desember 2028
+- Zona waktu: Asia/Jakarta
 
-## Batasan notifikasi
-Versi ini meminta izin notifikasi dan mencoba mengirim notifikasi ketika halaman masih berjalan tepat pukul 08.00 WIB. Browser/Android dapat menangguhkan halaman di latar belakang, sehingga ini bukan jaminan pengingat harian saat aplikasi tertutup. Untuk push notification yang benar-benar terjadwal dari server, perlu backend (misalnya Firebase Cloud Messaging) dan scheduler.
+## Deploy ke GitHub Pages
+Upload semua file di folder ini ke root repository, lalu aktifkan Settings → Pages → Deploy from a branch → branch utama → /(root).
+
+## Catatan notifikasi
+Versi ini meminta izin Web Notifications, tetapi halaman statis tidak dapat menjamin notifikasi berulang pada pukul tertentu saat browser ditutup. Untuk push notification yang andal diperlukan backend/push service.

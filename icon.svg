@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#101827"/>
-<circle cx="256" cy="256" r="176" fill="none" stroke="#8ee0bd" stroke-width="24"/>
-<path d="M256 112v144l104 64" fill="none" stroke="#f5f8ff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="256" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#8ee0bd">730</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#5c514a"/><stop offset="1" stop-color="#151923"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="256" r="168" fill="none" stroke="#e8d7c4" stroke-width="10" opacity=".8"/><text x="256" y="285" font-family="Arial,sans-serif" font-size="104" font-weight="700" text-anchor="middle" fill="#fff">730</text><text x="256" y="337" font-family="Arial,sans-serif" font-size="27" letter-spacing="7" text-anchor="middle" fill="#e8d7c4">HARI</text></svg>

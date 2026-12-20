@@ -1,17 +1,10 @@
 {
   "name": "730 Hari Countdown",
   "short_name": "730 Hari",
-  "description": "Penghitung perjalanan 730 hari",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#10131b",
+  "theme_color": "#10131b",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

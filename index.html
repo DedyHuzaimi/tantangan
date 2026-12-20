@@ -2,185 +2,107 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Penghitung perjalanan 730 hari dari 19 Desember 2026 hingga 17 Desember 2028.">
-  <title>730 Hari — Countdown</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Pengingat perjalanan 730 hari.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>730 Hari — Perjalanan Waktu</title>
   <style>
-    :root { color-scheme: dark; --bg:#0b1220; --panel:#121d30; --muted:#9aabc3; --line:#26354c; --accent:#8ee0bd; --white:#f5f8ff; }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; padding:24px 16px; display:grid; place-items:center; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:var(--white); background:radial-gradient(circle at 50% 0,#1d3552 0,var(--bg) 52%); }
-    main { width:min(100%,520px); }
-    .panel { padding:28px; border:1px solid var(--line); border-radius:24px; background:rgba(18,29,48,.94); box-shadow:0 24px 70px #0006; }
-    .eyebrow { text-align:center; color:var(--accent); letter-spacing:.18em; font-size:.72rem; font-weight:750; }
-    h1 { margin:10px 0 2px; text-align:center; font-size:clamp(2rem,9vw,3.5rem); letter-spacing:-.06em; }
-    .subtitle { text-align:center; color:var(--muted); margin:0 0 28px; }
-    .hero { text-align:center; padding:22px 12px; border-radius:18px; background:linear-gradient(145deg,#1a2b43,#111c2e); }
-    .day-label { color:var(--muted); font-size:.85rem; }
-    .day { font-size:clamp(3.4rem,18vw,6rem); font-weight:800; line-height:1.05; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
-    .day small { font-size:.28em; letter-spacing:0; color:var(--accent); }
-    .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
-    .stat { padding:16px; border:1px solid var(--line); border-radius:16px; background:#0e1828; }
-    .stat strong { display:block; font-size:1.8rem; font-variant-numeric:tabular-nums; }
-    .stat span { color:var(--muted); font-size:.8rem; }
-    .progress-head { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.76rem; margin:22px 0 9px; }
-    .track { height:9px; border-radius:99px; overflow:hidden; background:#26354c; }
-    .fill { height:100%; width:0; background:linear-gradient(90deg,#5ac99d,#b4f4d7); border-radius:99px; transition:width .4s; }
-    .dates { display:flex; justify-content:space-between; gap:12px; margin-top:9px; font-size:.75rem; color:var(--muted); }
-    .message { text-align:center; color:var(--accent); min-height:24px; margin:22px 0 4px; font-weight:650; }
-    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px; }
-    button { border:1px solid #40536e; border-radius:12px; padding:11px 15px; color:var(--white); background:#1b2b42; font:inherit; font-size:.85rem; font-weight:650; cursor:pointer; }
-    button.primary { color:#082017; background:var(--accent); border-color:var(--accent); }
-    button:disabled { opacity:.55; cursor:not-allowed; }
-    .note { margin:20px 0 0; color:#8192aa; text-align:center; font-size:.72rem; line-height:1.55; }
-    #status { color:var(--muted); text-align:center; font-size:.76rem; margin-top:12px; min-height:18px; }
-    @media (max-width:380px) { .panel { padding:20px 16px } .dates { font-size:.68rem } }
+    :root{color-scheme:dark;--ink:#f8f7f5;--muted:#d4d1d0;--line:rgba(255,255,255,.18);--glass:rgba(15,17,24,.56);--accent:#e8d7c4}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    body{min-height:100svh;background:#10131b url("./background.jpg") center 38%/cover fixed no-repeat;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.22),rgba(8,10,16,.55) 42%,rgba(8,10,16,.88));z-index:-1}
+    .wrap{width:min(100% - 30px,520px);margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+    .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#eee3d8;font-weight:700}
+    .status{font-size:11px;color:#eee3d8;border:1px solid var(--line);padding:7px 11px;border-radius:99px;background:rgba(10,12,18,.28);backdrop-filter:blur(12px)}
+    h1{font-size:clamp(34px,10vw,48px);line-height:1.02;letter-spacing:-.055em;margin:0 0 9px;font-weight:750}
+    .sub{color:#e5e0dc;font-size:14px;margin:0 0 25px}
+    .panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:25px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+    .day-label{text-align:center;color:#e9ded3;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+    .day{font-size:clamp(66px,19vw,92px);font-weight:800;letter-spacing:-.075em;line-height:1.05;text-align:center;margin:8px 0 3px;font-variant-numeric:tabular-nums}
+    .of{text-align:center;color:#ddd6d0;font-size:13px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:23px}
+    .stat{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);border-radius:17px;padding:14px}
+    .num{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}
+    .caption{font-size:11px;color:#d6d0ca;margin-top:2px}
+    .progress-head{display:flex;justify-content:space-between;color:#e1d9d2;font-size:11px;margin:22px 0 9px}
+    .track{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+    .fill{height:100%;width:0;background:linear-gradient(90deg,#c8ad92,#f5e6d5);border-radius:99px;transition:width .5s}
+    .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+    .datebox{font-size:12px;color:#e5ded8}
+    .datebox:last-child{text-align:right}
+    .datebox strong{display:block;color:#fff;font-size:13px;margin-top:4px}
+    .quote{font-size:13px;line-height:1.6;color:#eee6df;margin:20px 2px 0;text-align:center}
+    .actions{display:flex;gap:9px;margin-top:16px}
+    button{border:1px solid var(--line);border-radius:13px;background:rgba(12,14,20,.5);color:#fff;padding:12px 13px;font:600 12px inherit;flex:1}
+    button.primary{background:#eee2d5;color:#24201d;border-color:#eee2d5}
+    .note{font-size:11px;color:#d1c9c2;line-height:1.5;text-align:center;margin:14px 5px 0}
+    footer{text-align:center;color:rgba(255,255,255,.7);font-size:10px;letter-spacing:.08em;margin-top:22px}
+    @media(min-width:600px){.wrap{padding-top:48px}.panel{padding:28px}}
   </style>
 </head>
 <body>
-<main>
-  <section class="panel">
-    <div class="eyebrow">PERSONAL COUNTDOWN</div>
-    <h1>730 Hari</h1>
-    <p class="subtitle">Satu hari dijalani, satu langkah dihitung.</p>
-
-    <div class="hero">
-      <div class="day-label" id="phase">Menghitung perjalanan...</div>
-      <div class="day"><span id="dayNumber">—</span><small> / 730</small></div>
-      <div class="day-label" id="dateToday">—</div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><strong id="elapsed">—</strong><span>Hari berlalu</span></div>
-      <div class="stat"><strong id="remaining">—</strong><span>Hari tersisa</span></div>
-    </div>
-
-    <div class="progress-head"><span>PROGRES PERJALANAN</span><strong id="percent">0%</strong></div>
-    <div class="track"><div class="fill" id="progress"></div></div>
-    <div class="dates"><span>19 Des 2026</span><span>17 Des 2028</span></div>
-
-    <div class="message" id="message"></div>
+  <main class="wrap">
+    <div class="top"><div class="eyebrow">A personal journey</div><div class="status" id="status">730 DAYS</div></div>
+    <h1>Setiap hari<br>berarti.</h1>
+    <p class="sub">Satu perjalanan. 730 hari. Terus melangkah.</p>
+    <section class="panel" aria-live="polite">
+      <div class="day-label" id="dayLabel">Hari ke-</div>
+      <div class="day" id="day">—</div>
+      <div class="of">dari 730 hari perjalanan</div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="elapsed">0</div><div class="caption">Hari berlalu</div></div>
+        <div class="stat"><div class="num" id="remaining">730</div><div class="caption">Hari tersisa</div></div>
+      </div>
+      <div class="progress-head"><span>PROGRES PERJALANAN</span><strong id="percent">0%</strong></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="dates">
+        <div class="datebox">DIMULAI<strong>19 Desember 2026</strong></div>
+        <div class="datebox">BERAKHIR<strong>17 Desember 2028</strong></div>
+      </div>
+      <p class="quote" id="message">Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.</p>
+    </section>
     <div class="actions">
-      <button class="primary" id="notifyBtn">Aktifkan pengingat</button>
-      <button id="installBtn" hidden>Pasang aplikasi</button>
+      <button class="primary" id="notify">Aktifkan pengingat</button>
+      <button id="refresh">Perbarui hitungan</button>
     </div>
-    <div id="status">Waktu acuan: WIB (Asia/Jakarta)</div>
-    <p class="note">Tanggal dihitung berdasarkan kalender WIB. Pengingat browser hanya dapat muncul ketika browser mengizinkan notifikasi dan mekanisme halaman berjalan. Notifikasi terjadwal saat aplikasi benar-benar tertutup memerlukan layanan push dan server.</p>
-  </section>
-</main>
+    <p class="note" id="note">Zona waktu Asia/Jakarta · Pengingat browser hanya dapat berjalan saat browser mengizinkan notifikasi dan kondisi eksekusinya mendukung.</p>
+    <footer>19.12.2026 — 17.12.2028</footer>
+  </main>
 <script>
-(() => {
-  const START = Date.UTC(2026, 11, 19);
-  const END_EXCLUSIVE = Date.UTC(2028, 11, 18); // 17 Desember 2028 termasuk hari ke-730
-  const DAY = 86400000;
-  const $ = id => document.getElementById(id);
-
-  function jakartaDateParts(date = new Date()) {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'
-    }).formatToParts(date);
-    const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
-    return { y:+p.year, m:+p.month, d:+p.day };
-  }
-  function jakartaMidnightUTC(date = new Date()) {
-    const p = jakartaDateParts(date);
-    return Date.UTC(p.y, p.m - 1, p.d);
-  }
-  function displayDate(date = new Date()) {
-    return new Intl.DateTimeFormat('id-ID', {
-      timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', year:'numeric'
-    }).format(date);
-  }
-  function render() {
-    const today = jakartaMidnightUTC();
-    const elapsedRaw = Math.floor((today - START) / DAY) + 1;
-    let day, elapsed, remaining, phase, message, progress;
-    if (today < START) {
-      day = 0; elapsed = 0; remaining = 730;
-      phase = 'Perjalanan dimulai dalam';
-      message = `${Math.ceil((START - today) / DAY)} hari menuju hari pertama.`;
-      progress = 0;
-    } else if (today >= END_EXCLUSIVE) {
-      day = 730; elapsed = 730; remaining = 0;
-      phase = 'Perjalanan selesai';
-      message = '730 hari telah terlewati.';
-      progress = 100;
-    } else {
-      day = Math.min(730, elapsedRaw);
-      elapsed = day; remaining = 730 - day;
-      phase = 'Hari perjalanan';
-      message = remaining === 0 ? 'Ini adalah hari terakhir perjalanan.' : `${remaining} hari lagi menuju garis akhir.`;
-      progress = (elapsed / 730) * 100;
-    }
-    $('dayNumber').textContent = day;
-    $('elapsed').textContent = elapsed;
-    $('remaining').textContent = remaining;
-    $('phase').textContent = phase;
-    $('dateToday').textContent = displayDate();
-    $('message').textContent = message;
-    $('percent').textContent = `${progress.toFixed(1)}%`;
-    $('progress').style.width = `${progress}%`;
-  }
-
-  $('notifyBtn').addEventListener('click', async () => {
-    const status = $('status');
-    if (!('Notification' in window)) {
-      status.textContent = 'Browser ini tidak mendukung Web Notifications.';
-      return;
-    }
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') {
-      status.textContent = 'Izin notifikasi belum diberikan. Ubah izin situs di pengaturan browser.';
-      return;
-    }
-    localStorage.setItem('countdown730-notify', 'yes');
-    status.textContent = 'Izin notifikasi aktif. Pengingat akan dicoba saat halaman berjalan pada pukul 08.00 WIB.';
-    maybeNotify();
-  });
-
-  function maybeNotify() {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    const now = new Date();
-    const p = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
-    const t = Object.fromEntries(p.map(x => [x.type,x.value]));
-    if (t.hour !== '08' || t.minute !== '00') return;
-    const todayKey = `countdown730-${jakartaDateParts().y}-${String(jakartaDateParts().m).padStart(2,'0')}-${String(jakartaDateParts().d).padStart(2,'0')}`;
-    if (localStorage.getItem(todayKey)) return;
-    const today = jakartaMidnightUTC();
-    if (today < START || today >= END_EXCLUSIVE) return;
-    const day = Math.floor((today - START) / DAY) + 1;
-    new Notification(`730 Hari — Hari ke-${day}`, {
-      body: `Hari berlalu: ${day}. Hari tersisa: ${730-day}. Tetap jalani satu hari ini.`,
-      icon: 'icon.svg'
-    });
-    localStorage.setItem(todayKey, 'sent');
-  }
-
-  let installPrompt;
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault(); installPrompt = event; $('installBtn').hidden = false;
-  });
-  $('installBtn').addEventListener('click', async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt = null;
-    $('installBtn').hidden = true;
-  });
-
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      $('status').textContent = 'PWA belum dapat didaftarkan. Pastikan dibuka melalui HTTPS.';
-    });
-  } else if (location.protocol === 'file:') {
-    $('status').textContent = 'Mode file lokal: hitung mundur berfungsi, instalasi PWA perlu hosting HTTPS.';
-  }
-  render();
-  maybeNotify();
-  setInterval(() => { render(); maybeNotify(); }, 30000);
-})();
+const START = new Date("2026-12-19T00:00:00+07:00");
+const END = new Date("2028-12-17T23:59:59+07:00");
+const DAY = 86400000;
+const $ = id => document.getElementById(id);
+function todayJakarta(){
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const get = t => parts.find(p=>p.type===t).value;
+  return new Date(`${get("year")}-${get("month")}-${get("day")}T00:00:00+07:00`);
+}
+function update(){
+  const today = todayJakarta();
+  let day, elapsed, remaining, msg, status;
+  if(today < START){const until=Math.ceil((START-today)/DAY);day=0;elapsed=0;remaining=730;msg=`Perjalanan dimulai dalam ${until} hari. Persiapkan langkah pertamamu.`;status="SEGERA DIMULAI";}
+  else if(today > END){day=730;elapsed=730;remaining=0;msg="Perjalanan 730 hari telah selesai. Lihat kembali sejauh apa kamu melangkah.";status="SELESAI";}
+  else{day=Math.floor((today-START)/DAY)+1;elapsed=day;remaining=730-day;msg=day===730?"Hari terakhir perjalanan.": "Tidak perlu terburu-buru. Jalani satu hari dengan sungguh-sungguh.";status="SEDANG BERJALAN";}
+  const pct=Math.min(100,Math.round(elapsed/730*100));
+  $("dayLabel").textContent=day===0?"MENUJU HARI PERTAMA":`HARI KE-${day}`;
+  $("day").textContent=day===0?"730":String(day).padStart(3,"0");
+  $("elapsed").textContent=elapsed;$("remaining").textContent=remaining;$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";$("message").textContent=msg;$("status").textContent=status;
+}
+$("refresh").addEventListener("click",update);
+$("notify").addEventListener("click",async()=>{
+  if(!("Notification" in window)){ $("note").textContent="Browser ini tidak mendukung Web Notifications."; return; }
+  const permission=await Notification.requestPermission();
+  if(permission==="granted"){
+    new Notification("730 Hari Countdown",{body:"Pengingat aktif saat halaman berjalan. Semangat menjalani harimu."});
+    $("note").textContent="Izin notifikasi diberikan. Catatan: halaman statis tidak dapat menjamin pengingat harian saat browser ditutup.";
+  } else $("note").textContent="Izin notifikasi belum diberikan. Aktifkan melalui pengaturan situs di browser.";
+});
+update();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
