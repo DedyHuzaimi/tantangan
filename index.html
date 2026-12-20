@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Penghitung perjalanan 730 hari dari 19 Desember 2026 hingga 17 Desember 2028.">
+  <title>730 Hari — Countdown</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#121d30; --muted:#9aabc3; --line:#26354c; --accent:#8ee0bd; --white:#f5f8ff; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; padding:24px 16px; display:grid; place-items:center; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:var(--white); background:radial-gradient(circle at 50% 0,#1d3552 0,var(--bg) 52%); }
+    main { width:min(100%,520px); }
+    .panel { padding:28px; border:1px solid var(--line); border-radius:24px; background:rgba(18,29,48,.94); box-shadow:0 24px 70px #0006; }
+    .eyebrow { text-align:center; color:var(--accent); letter-spacing:.18em; font-size:.72rem; font-weight:750; }
+    h1 { margin:10px 0 2px; text-align:center; font-size:clamp(2rem,9vw,3.5rem); letter-spacing:-.06em; }
+    .subtitle { text-align:center; color:var(--muted); margin:0 0 28px; }
+    .hero { text-align:center; padding:22px 12px; border-radius:18px; background:linear-gradient(145deg,#1a2b43,#111c2e); }
+    .day-label { color:var(--muted); font-size:.85rem; }
+    .day { font-size:clamp(3.4rem,18vw,6rem); font-weight:800; line-height:1.05; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
+    .day small { font-size:.28em; letter-spacing:0; color:var(--accent); }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+    .stat { padding:16px; border:1px solid var(--line); border-radius:16px; background:#0e1828; }
+    .stat strong { display:block; font-size:1.8rem; font-variant-numeric:tabular-nums; }
+    .stat span { color:var(--muted); font-size:.8rem; }
+    .progress-head { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.76rem; margin:22px 0 9px; }
+    .track { height:9px; border-radius:99px; overflow:hidden; background:#26354c; }
+    .fill { height:100%; width:0; background:linear-gradient(90deg,#5ac99d,#b4f4d7); border-radius:99px; transition:width .4s; }
+    .dates { display:flex; justify-content:space-between; gap:12px; margin-top:9px; font-size:.75rem; color:var(--muted); }
+    .message { text-align:center; color:var(--accent); min-height:24px; margin:22px 0 4px; font-weight:650; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px; }
+    button { border:1px solid #40536e; border-radius:12px; padding:11px 15px; color:var(--white); background:#1b2b42; font:inherit; font-size:.85rem; font-weight:650; cursor:pointer; }
+    button.primary { color:#082017; background:var(--accent); border-color:var(--accent); }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .note { margin:20px 0 0; color:#8192aa; text-align:center; font-size:.72rem; line-height:1.55; }
+    #status { color:var(--muted); text-align:center; font-size:.76rem; margin-top:12px; min-height:18px; }
+    @media (max-width:380px) { .panel { padding:20px 16px } .dates { font-size:.68rem } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <div class="eyebrow">PERSONAL COUNTDOWN</div>
+    <h1>730 Hari</h1>
+    <p class="subtitle">Satu hari dijalani, satu langkah dihitung.</p>
+
+    <div class="hero">
+      <div class="day-label" id="phase">Menghitung perjalanan...</div>
+      <div class="day"><span id="dayNumber">—</span><small> / 730</small></div>
+      <div class="day-label" id="dateToday">—</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong id="elapsed">—</strong><span>Hari berlalu</span></div>
+      <div class="stat"><strong id="remaining">—</strong><span>Hari tersisa</span></div>
+    </div>
+
+    <div class="progress-head"><span>PROGRES PERJALANAN</span><strong id="percent">0%</strong></div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <div class="dates"><span>19 Des 2026</span><span>17 Des 2028</span></div>
+
+    <div class="message" id="message"></div>
+    <div class="actions">
+      <button class="primary" id="notifyBtn">Aktifkan pengingat</button>
+      <button id="installBtn" hidden>Pasang aplikasi</button>
+    </div>
+    <div id="status">Waktu acuan: WIB (Asia/Jakarta)</div>
+    <p class="note">Tanggal dihitung berdasarkan kalender WIB. Pengingat browser hanya dapat muncul ketika browser mengizinkan notifikasi dan mekanisme halaman berjalan. Notifikasi terjadwal saat aplikasi benar-benar tertutup memerlukan layanan push dan server.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const START = Date.UTC(2026, 11, 19);
+  const END_EXCLUSIVE = Date.UTC(2028, 11, 18); // 17 Desember 2028 termasuk hari ke-730
+  const DAY = 86400000;
+  const $ = id => document.getElementById(id);
+
+  function jakartaDateParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(date);
+    const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+    return { y:+p.year, m:+p.month, d:+p.day };
+  }
+  function jakartaMidnightUTC(date = new Date()) {
+    const p = jakartaDateParts(date);
+    return Date.UTC(p.y, p.m - 1, p.d);
+  }
+  function displayDate(date = new Date()) {
+    return new Intl.DateTimeFormat('id-ID', {
+      timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', year:'numeric'
+    }).format(date);
+  }
+  function render() {
+    const today = jakartaMidnightUTC();
+    const elapsedRaw = Math.floor((today - START) / DAY) + 1;
+    let day, elapsed, remaining, phase, message, progress;
+    if (today < START) {
+      day = 0; elapsed = 0; remaining = 730;
+      phase = 'Perjalanan dimulai dalam';
+      message = `${Math.ceil((START - today) / DAY)} hari menuju hari pertama.`;
+      progress = 0;
+    } else if (today >= END_EXCLUSIVE) {
+      day = 730; elapsed = 730; remaining = 0;
+      phase = 'Perjalanan selesai';
+      message = '730 hari telah terlewati.';
+      progress = 100;
+    } else {
+      day = Math.min(730, elapsedRaw);
+      elapsed = day; remaining = 730 - day;
+      phase = 'Hari perjalanan';
+      message = remaining === 0 ? 'Ini adalah hari terakhir perjalanan.' : `${remaining} hari lagi menuju garis akhir.`;
+      progress = (elapsed / 730) * 100;
+    }
+    $('dayNumber').textContent = day;
+    $('elapsed').textContent = elapsed;
+    $('remaining').textContent = remaining;
+    $('phase').textContent = phase;
+    $('dateToday').textContent = displayDate();
+    $('message').textContent = message;
+    $('percent').textContent = `${progress.toFixed(1)}%`;
+    $('progress').style.width = `${progress}%`;
+  }
+
+  $('notifyBtn').addEventListener('click', async () => {
+    const status = $('status');
+    if (!('Notification' in window)) {
+      status.textContent = 'Browser ini tidak mendukung Web Notifications.';
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      status.textContent = 'Izin notifikasi belum diberikan. Ubah izin situs di pengaturan browser.';
+      return;
+    }
+    localStorage.setItem('countdown730-notify', 'yes');
+    status.textContent = 'Izin notifikasi aktif. Pengingat akan dicoba saat halaman berjalan pada pukul 08.00 WIB.';
+    maybeNotify();
+  });
+
+  function maybeNotify() {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = new Date();
+    const p = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+    const t = Object.fromEntries(p.map(x => [x.type,x.value]));
+    if (t.hour !== '08' || t.minute !== '00') return;
+    const todayKey = `countdown730-${jakartaDateParts().y}-${String(jakartaDateParts().m).padStart(2,'0')}-${String(jakartaDateParts().d).padStart(2,'0')}`;
+    if (localStorage.getItem(todayKey)) return;
+    const today = jakartaMidnightUTC();
+    if (today < START || today >= END_EXCLUSIVE) return;
+    const day = Math.floor((today - START) / DAY) + 1;
+    new Notification(`730 Hari — Hari ke-${day}`, {
+      body: `Hari berlalu: ${day}. Hari tersisa: ${730-day}. Tetap jalani satu hari ini.`,
+      icon: 'icon.svg'
+    });
+    localStorage.setItem(todayKey, 'sent');
+  }
+
+  let installPrompt;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); installPrompt = event; $('installBtn').hidden = false;
+  });
+  $('installBtn').addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    $('installBtn').hidden = true;
+  });
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      $('status').textContent = 'PWA belum dapat didaftarkan. Pastikan dibuka melalui HTTPS.';
+    });
+  } else if (location.protocol === 'file:') {
+    $('status').textContent = 'Mode file lokal: hitung mundur berfungsi, instalasi PWA perlu hosting HTTPS.';
+  }
+  render();
+  maybeNotify();
+  setInterval(() => { render(); maybeNotify(); }, 30000);
+})();
+</script>
+</body>
+</html>
